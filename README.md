@@ -76,14 +76,16 @@ Bu bölüm, istem ve üretim parametreleri ilk gerçek model çağrısından ön
 | Ayar | Değer |
 | :- | :- |
 | Sağlayıcı ve uç nokta | OpenAI, Responses API |
-| Model | `gpt-6.2-sol`. OpenAI bu model için tarihli sürüm yayımlamıyor; yanıtta bildirilen model adı da kaydedilir. |
+| Model | `gpt-6.1-sol`. OpenAI bu model için tarihli sürüm yayımlamıyor; yanıtta bildirilen model adı da kaydedilir. |
 | `reasoning.effort` | `medium` |
 | `max_output_tokens` | 16000 |
 | `store` | `false` |
 | `temperature`, `top_p` | Gönderilmez; model desteklemiyor. Çıktı değişkenliği sıcaklıkla denetlenemez, tekrarlarla ölçülür. |
 | Çıktı | Yapılandırılmış çıktı (`json_schema`, `strict`) |
 
-Değerler 26 Aralık 2026'da OpenAI dokümanından doğrulandı: [model sayfası](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [desteklenmeyen parametreler](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra), [yapılandırılmış çıktı](https://developers.openai.com/api/docs/guides/structured-outputs).
+Değerler 26 Aralık 2026'da OpenAI dokümanından doğrulandı: [model sayfası](https://developers.openai.com/api/docs/models/gpt-6.1-sol), [desteklenmeyen parametreler](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra), [yapılandırılmış çıktı](https://developers.openai.com/api/docs/guides/structured-outputs).
+
+İlk sabitlenen model `gpt-6.2-sol` idi (`2691614`). İlk istek 403 `model_not_found` ile reddedildi, çünkü kullanılan API projesinin bu modele erişimi yoktu. Hiçbir model çıktısı alınmadan, projenin eriştiği modellerden en yakın sürüm olan `gpt-6.1-sol` seçildi; istem ve diğer ayarlar değişmedi. Yarım kalan koşunun kaydı `results/c-aborted/` altındadır.
 
 **Tekrar.** Her senaryo baştan sona 5 kez çalışır (45 olay). Bir tekrar 3 senaryonun 9 olayıdır. A/B ölçütleri her tekrar için hesaplanır; ortalama, standart sapma, en düşük, ortanca ve en yüksek değer verilir. Formdaki senaryo ortancaları `c/scenario-medians.csv` dosyasındadır.
 

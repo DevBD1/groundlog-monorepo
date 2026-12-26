@@ -14,13 +14,13 @@ function setup(status: number, body: unknown) {
   return { client: openaiClient({ apiKey: "test-anahtari", model: MODEL, params: PARAMS, fetch }), sent };
 }
 const ok = (content: object[], status = "completed") => ({
-  model: "gpt-6.2-sol", status, output: [{ type: "reasoning" }, { type: "message", content }],
+  model: "gpt-6.1-sol", status, output: [{ type: "reasoning" }, { type: "message", content }],
 });
 
 describe("OpenAI bağdaştırıcısı", () => {
   it("sabitlenen model ve parametrelerle yapılandırılmış çıktı ister", async () => {
     const { client, sent } = setup(200, ok([{ type: "output_text", text: "{}" }]));
-    expect(await client.generate(request)).toMatchObject({ text: "{}", modelVersion: "gpt-6.2-sol" });
+    expect(await client.generate(request)).toMatchObject({ text: "{}", modelVersion: "gpt-6.1-sol" });
     const body = JSON.parse(String(sent[0]!.init.body));
     expect(body).toMatchObject({
       model: MODEL, ...PARAMS, instructions: "sistem", input: [{ role: "user", content: "girdi" }],

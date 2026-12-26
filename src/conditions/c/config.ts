@@ -5,7 +5,7 @@ import { openaiClient } from "./openai.ts";
 export const REPETITIONS = 5;
 
 /** OpenAI bu model için tarihli bir sürüm yayımlamıyor; tek kimlik budur (26 Aralık 2026). */
-export const MODEL = "gpt-6.2-sol";
+export const MODEL = "gpt-6.1-sol";
 
 /** Model temperature ve top_p parametrelerini desteklemez; bu yüzden gönderilmezler. */
 export const PARAMS = {
