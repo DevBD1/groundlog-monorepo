@@ -6,7 +6,7 @@ Tüm senaryolar kurgusaldır. Gerçek kişi veya kişisel sağlık verisi kullan
 
 ## Durum
 
-JSON şemaları ve ön testin üç senaryosu (S1–S3) yazıldı. Kural denetleyici, planlama koşulları ve koşucu henüz yazılmadı.
+JSON şemaları ve ön testin üç senaryosu (S1–S3) yazıldı. Kural denetleyici, A ve B koşulları ve senaryo koşucusu çalışıyor. C koşulu henüz yazılmadı.
 
 ## Klasörler
 
@@ -29,7 +29,10 @@ Node 24 veya üstü ve pnpm gerekir.
 pnpm install
 pnpm typecheck
 pnpm test
+pnpm scenarios
 ```
+
+`pnpm scenarios`, senaryoları A ve B koşullarında çalıştırır ve `results/` dosyalarını yeniden yazar. Kodda veya senaryolarda commit'lenmemiş değişiklik varsa çalışmaz.
 
 ## Dayanak kararlar
 
