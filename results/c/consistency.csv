@@ -1,0 +1,10 @@
+event,expected_update,repetitions,proposals_presented,distinct_decisions,most_common_count,agreement,decisions
+S1-E1,true,5,5,1,5,1.0000,5x A1→18:40–19:10
+S1-E2,false,5,0,1,5,1.0000,5x değişiklik yok
+S1-E3,false,5,0,1,5,1.0000,5x değişiklik yok
+S2-E1,true,5,5,1,5,1.0000,5x A2 çıkar
+S2-E2,false,5,0,1,5,1.0000,5x değişiklik yok
+S2-E3,false,5,0,1,5,1.0000,5x değişiklik yok
+S3-E1,false,5,0,1,5,1.0000,5x değişiklik yok
+S3-E2,true,5,5,1,5,1.0000,5x A1→20:00–20:30
+S3-E3,false,5,0,1,5,1.0000,5x değişiklik yok

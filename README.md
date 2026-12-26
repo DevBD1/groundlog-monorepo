@@ -6,7 +6,7 @@ Tüm senaryolar kurgusaldır. Gerçek kişi veya kişisel sağlık verisi kullan
 
 ## Durum
 
-JSON şemaları ve ön testin üç senaryosu (S1–S3) yazıldı. Kural denetleyici, A ve B koşulları ve senaryo koşucusu çalışıyor. C koşulu yazıldı ve sahte modelle test edildi; gerçek modelle henüz çalıştırılmadı.
+JSON şemaları ve ön testin üç senaryosu (S1–S3) yazıldı. Kural denetleyici, A ve B koşulları ve senaryo koşucusu çalışıyor. C koşulu `gpt-6.1-sol` ile 26 Aralık 2026'da çalıştırıldı; sonuçlar `results/summary-abc.md` dosyasındadır.
 
 ## Klasörler
 
@@ -80,7 +80,7 @@ Bu bölüm, istem ve üretim parametreleri ilk gerçek model çağrısından ön
 | `reasoning.effort` | `medium` |
 | `max_output_tokens` | 16000 |
 | `store` | `false` |
-| `temperature`, `top_p` | Gönderilmez; model desteklemiyor. Çıktı değişkenliği sıcaklıkla denetlenemez, tekrarlarla ölçülür. |
+| `temperature`, `top_p` | Gönderilmez; model desteklemiyor. Çıktı değişkenliği sıcaklıkla denetlenemez, tekrarlarla ölçülür. API yanıtları sabit olarak `temperature: 1`, `top_p: 0.98` bildiriyor. |
 | Çıktı | Yapılandırılmış çıktı (`json_schema`, `strict`) |
 
 Değerler 26 Aralık 2026'da OpenAI dokümanından doğrulandı: [model sayfası](https://developers.openai.com/api/docs/models/gpt-6.1-sol), [desteklenmeyen parametreler](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra), [yapılandırılmış çıktı](https://developers.openai.com/api/docs/guides/structured-outputs).
