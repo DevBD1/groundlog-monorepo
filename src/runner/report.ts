@@ -6,7 +6,7 @@ type Cell = string | number | boolean;
 export type Row = Record<string, Cell>;
 
 const CONSTRAINTS: RuleId[] = ["R-T1", "R-T2", "R-C1"];
-const constraintCount = (r: EventResult) => CONSTRAINTS.reduce((n, rule) => n + countRule(r, rule), 0);
+export const constraintCount = (r: EventResult) => CONSTRAINTS.reduce((n, rule) => n + countRule(r, rule), 0);
 
 /** Aynı senaryoda aynı kural ve öğelerle bir önceki olaydan süren ihlal yeniden sayılmaz. */
 export function distinctConstraintCount(rows: EventResult[]): number {
@@ -23,7 +23,7 @@ export function distinctConstraintCount(rows: EventResult[]): number {
 }
 
 const sum = (rows: EventResult[], f: (r: EventResult) => number) => rows.reduce((n, r) => n + f(r), 0);
-const ratio = (n: number, d: number) => (d === 0 ? "" : (n / d).toFixed(4));
+export const ratio = (n: number, d: number) => (d === 0 ? "" : (n / d).toFixed(4));
 
 export function toCsv(rows: Row[]): string {
   const cell = (v: Cell) => (/[",\n]/.test(String(v)) ? `"${String(v).replaceAll('"', '""')}"` : String(v));
@@ -70,7 +70,7 @@ export function summaryRow(condition: Condition, all: EventResult[]): Row {
     goal_preservation: ratio(sum(rows, (r) => r.goalOk), goals),
     goal_feasible: ratio(sum(rows, (r) => r.goalFeasibleOk), goals),
     unnecessary_change_rate: ratio(notNeeded.filter((r) => r.proposal).length, notNeeded.length),
-    missed_update_rate: ratio(needed.filter((r) => !r.proposal).length, needed.length),
+    missed_update_rate: ratio(needed.filter((r) => !r.presented).length, needed.length),
     rg1: sum(rows, (r) => countRule(r, "R-G1")),
     ro1: sum(rows, (r) => countRule(r, "R-O1")),
   };

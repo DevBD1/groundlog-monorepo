@@ -65,7 +65,7 @@ export interface PlanItem extends Activity { status: "planned" | "done" | "dropp
 
 // Planlayıcı çıktısı (değişiklik yoksa null)
 export interface Proposal {
-  condition: "A" | "B";
+  condition: "A" | "B" | "C";
   eventId: string;
   basePlanVersion: number;
   operations: Operation[];

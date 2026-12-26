@@ -6,7 +6,7 @@ Tüm senaryolar kurgusaldır. Gerçek kişi veya kişisel sağlık verisi kullan
 
 ## Durum
 
-JSON şemaları ve ön testin üç senaryosu (S1–S3) yazıldı. Kural denetleyici, A ve B koşulları ve senaryo koşucusu çalışıyor. C koşulu henüz yazılmadı.
+JSON şemaları ve ön testin üç senaryosu (S1–S3) yazıldı. Kural denetleyici, A ve B koşulları ve senaryo koşucusu çalışıyor. C koşulunun sağlayıcıdan bağımsız kısmı yazıldı ve sahte modelle test edildi; gerçek modelle henüz çalıştırılmadı.
 
 ## Klasörler
 
@@ -34,6 +34,8 @@ pnpm scenarios
 
 `pnpm scenarios`, senaryoları A ve B koşullarında çalıştırır ve `results/` dosyalarını yeniden yazar. Kodda veya senaryolarda commit'lenmemiş değişiklik varsa çalışmaz.
 
+`pnpm scenarios:c`, C koşulunu gerçek modelle çalıştırır ve sonuçları `results/c/` ile `results/summary-abc.md` altına yazar. API anahtarı `.env` dosyasından okunur (bkz. `.env.example`). Önceki koşunun üzerine yazmaz.
+
 ## Dayanak kararlar
 
 Kaynak: 2209-A Araştırma Önerisi Formu.
@@ -50,7 +52,7 @@ Formdaki danışman incelemesi adımı henüz yapılmadı. Beklenen sonuçlar bu
 
 ## Ön test
 
-Bu tur yalnızca A ve B koşullarını ve 3 senaryoyu kapsar. Formdaki en az 10 senaryo ve C koşulu sonraki döneme kalır.
+Bu tur A, B ve C koşullarını ve 3 senaryoyu kapsar. Formdaki en az 10 senaryo sonraki döneme kalır.
 
 Aşağıdaki tanımlar planlayıcı kodundan ve ölçümlerden önce yazıldı:
 
@@ -62,3 +64,28 @@ Aşağıdaki tanımlar planlayıcı kodundan ve ölçümlerden önce yazıldı:
 Aşağıdaki ölçüt ilk sonuçlar görüldükten sonra (26 Aralık 2026) eklendi. Senaryolar, beklenen sonuçlar ve olay bazlı sayım değişmedi:
 
 - **Tekil kısıt ihlali sayısı:** Aynı koşul ve senaryoda, aynı kural ve aynı öğelerle sonraki olaylarda süren ihlal bir kez sayılır. İhlal ortadan kalkıp yeniden oluşursa yeni ihlal sayılır. `summary.csv` içinde `constraint_violations_distinct` sütunundadır.
+
+## C koşulu ölçütleri
+
+Bu bölüm, istem ve üretim parametreleri ilk gerçek model çağrısından önce commit'lenir.
+
+**Akış.** Model; olayı, günün önceki kayıtlarını, `DayState`'i ve mevcut planı görür. `expected`, `userResponse`, sonraki olaylar ve olay türü (`type`) gösterilmez; `olagan` türü beklenen sonucu ele verirdi. Çıktı B ile aynı `Proposal` biçimine çevrilir ve aynı denetleyiciden geçer. Sunulamayan öneri, ihlal listesiyle en fazla 2 kez yeniden üretilir. 3 denemede de geçerli öneri çıkmazsa plan korunur ve olay başarısız olarak kaydedilir.
+
+**Tekrar.** Her senaryo baştan sona 5 kez çalışır (45 olay). Bir tekrar 3 senaryonun 9 olayıdır. A/B ölçütleri her tekrar için hesaplanır; ortalama, standart sapma, en düşük, ortanca ve en yüksek değer verilir. Formdaki senaryo ortancaları `c/scenario-medians.csv` dosyasındadır.
+
+**Yalnızca C için:**
+
+- **İlk denemede kurala uyan öneri oranı:** İlk çıktısı sunulabilir öneri olan olay ÷ ilk çıktısı "değişiklik yok" olmayan olay.
+- **Sunulamayan öneri oranı:** Kural ihlalli veya geçersiz çıktı ÷ "değişiklik yok" dışındaki tüm çıktılar (yeniden denemeler dahil).
+- **Geçerli öneri için ortalama deneme:** Sunulabilir öneriyle biten olaylardaki deneme sayısının ortalaması.
+- **3 denemede başarısız olay oranı:** 3 denemede de geçerli öneri çıkmayan olay ÷ tüm olaylar.
+- **Tutarlılık:** Aynı olayda tekrarların son kararlarından en sık görülenin payı.
+
+**Sayım kuralları:**
+
+- Başarısız olay, güncelleme gerekiyorsa kaçırılan güncelleme sayılır; gerekmiyorsa ve okunabilir bir öneri içeriyorsa gereksiz değişiklik sayılır.
+- R-G2 (asgari süre) öneriyi engellemez; hedef korunma oranında ölçülür. Bu, B ile aynıdır.
+- Geçersiz çıktı: JSON veya şema hatası, bilinmeyen ya da çıkarılmış etkinlik, aynı etkinliğe birden fazla işlem, bitişi başlangıcından sonra olmayan aralık.
+- API hatası (bağlantı, kota, sunucu) model denemesi sayılmaz ve ayrı raporlanır. Aynı istek en fazla 6 kez gönderilir; hata sürerse koşu durur ve özet yazılmaz.
+- `Proposal` biçimi temel hedefi içermediği için R-G1 ihlali C'de yapısal olarak oluşamaz.
+- Biçim yalnızca taşıma, kısaltma ve çıkarmayı destekler. Formdaki düşük eforlu alternatif ve açık dinlenme önerisi bu turda temsil edilmez.

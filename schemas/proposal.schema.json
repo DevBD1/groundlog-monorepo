@@ -14,7 +14,8 @@
     "condition": {
       "enum": [
         "A",
-        "B"
+        "B",
+        "C"
       ]
     },
     "eventId": {

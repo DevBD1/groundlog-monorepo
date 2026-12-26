@@ -2,7 +2,7 @@ import type { DayState, FixedItem, Plan, PlanItem, Proposal, RuleId, Violation }
 import { duration, overlapMinutes, toMinutes } from "./time.ts";
 
 /** Bu kurallardan birini ihlal eden öneri kullanıcıya sunulmaz (2209-A formu; yapı kuralları öneri). */
-const BLOCKING: ReadonlySet<RuleId> = new Set(["R-T1", "R-T2", "R-C1", "R-G1", "R-S1", "R-S2"]);
+export const BLOCKING: ReadonlySet<RuleId> = new Set(["R-T1", "R-T2", "R-C1", "R-G1", "R-S1", "R-S2"]);
 
 export const isPast = (item: PlanItem, now: string): boolean => toMinutes(item.end) <= toMinutes(now);
 

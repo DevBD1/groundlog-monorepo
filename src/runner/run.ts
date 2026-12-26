@@ -2,7 +2,7 @@ import type { Planner } from "../conditions/planner.ts";
 import { checkPlan, checkProposal, fixedConflicts, meetsMinimum, outsideWindow } from "../rules/index.ts";
 import type { Change, DayState, Plan, Proposal, RuleId, Scenario, ScenarioEvent, Violation } from "../types.ts";
 
-export type Condition = "A" | "B";
+export type Condition = "A" | "B" | "C";
 
 export interface EventResult {
   scenario: string;
@@ -66,45 +66,57 @@ export function checkApproval(before: Plan, after: Plan, approved: boolean, even
   return [{ ruleId: "R-O1", eventId, itemIds: [], message: "Plan onay olmadan değişti" }];
 }
 
+/** Olayı duruma işler; koşul bu çıktıyı görür. */
+export function beginEvent(plan: Plan, state: DayState, event: ScenarioEvent): { plan: Plan; state: DayState } {
+  return applyChanges(plan, { ...state, now: event.at }, event.changes);
+}
+
+/** Öneriyi denetler, sunulabiliyorsa tanımlı yanıtı uygular ve olay sonrası planı ölçer. */
+export function finishEvent(
+  scenario: string, condition: Condition, event: ScenarioEvent,
+  before: Plan, current: Plan, state: DayState, proposal: Proposal | null,
+): EventResult {
+  const check = proposal ? checkProposal(current, proposal, state) : null;
+  const presented = check?.presentable ?? false;
+  const applied = presented && event.userResponse === "accept";
+  const plan = check && applied ? check.next : current;
+
+  const goals = plan.items.filter((i) => i.goalRelated);
+  const kept = goals.filter(meetsMinimum);
+  // Uygulanabilirlik geçmiş ve tamamlanmış etkinliklerde de denetlenir (README, "Ön test").
+  const feasible = kept.filter(
+    (i) => fixedConflicts(i, state.fixed).length === 0 && !outsideWindow(i, state.window),
+  );
+  return {
+    scenario,
+    condition,
+    event,
+    proposal,
+    proposalViolations: check?.violations ?? [],
+    presented,
+    applied,
+    plan: structuredClone(plan),
+    violations: [
+      ...checkPlan(plan, state, event.id),
+      ...(check?.violations.filter((v) => v.ruleId === "R-S2") ?? []),
+      ...checkApproval(before, plan, applied, event.id),
+    ],
+    goalOk: kept.length,
+    goalTotal: goals.length,
+    goalFeasibleOk: feasible.length,
+  };
+}
+
 export function runScenario(s: Scenario, condition: Condition, planner: Planner): EventResult[] {
   let plan = initialPlan(s);
   let state = initialState(s);
   const results: EventResult[] = [];
-
   for (const event of s.events) {
-    ({ plan, state } = applyChanges(plan, { ...state, now: event.at }, event.changes));
+    ({ plan, state } = beginEvent(plan, state, event));
     const before = structuredClone(plan);
-
-    const proposal = planner(plan, state, event.id);
-    const check = proposal ? checkProposal(plan, proposal, state) : null;
-    const presented = check?.presentable ?? false;
-    const applied = presented && event.userResponse === "accept";
-    if (check && applied) plan = check.next;
-
-    const goals = plan.items.filter((i) => i.goalRelated);
-    const kept = goals.filter(meetsMinimum);
-    // Uygulanabilirlik geçmiş ve tamamlanmış etkinliklerde de denetlenir (README, "Ön test").
-    const feasible = kept.filter(
-      (i) => fixedConflicts(i, state.fixed).length === 0 && !outsideWindow(i, state.window),
-    );
-    results.push({
-      scenario: s.id,
-      condition,
-      event,
-      proposal,
-      proposalViolations: check?.violations ?? [],
-      presented,
-      applied,
-      plan: structuredClone(plan),
-      violations: [
-        ...checkPlan(plan, state, event.id),
-        ...(check?.violations.filter((v) => v.ruleId === "R-S2") ?? []),
-        ...checkApproval(before, plan, applied, event.id),
-      ],
-      goalOk: kept.length,
-      goalTotal: goals.length,
-      goalFeasibleOk: feasible.length,
-    });
+    const result = finishEvent(s.id, condition, event, before, plan, state, planner(plan, state, event.id));
+    plan = structuredClone(result.plan);
+    results.push(result);
   }
   return results;
 }
