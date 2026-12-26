@@ -6,7 +6,7 @@ Tüm senaryolar kurgusaldır. Gerçek kişi veya kişisel sağlık verisi kullan
 
 ## Durum
 
-JSON şemaları ve ön testin üç senaryosu (S1–S3) yazıldı. Kural denetleyici, A ve B koşulları ve senaryo koşucusu çalışıyor. C koşulunun sağlayıcıdan bağımsız kısmı yazıldı ve sahte modelle test edildi; gerçek modelle henüz çalıştırılmadı.
+JSON şemaları ve ön testin üç senaryosu (S1–S3) yazıldı. Kural denetleyici, A ve B koşulları ve senaryo koşucusu çalışıyor. C koşulu yazıldı ve sahte modelle test edildi; gerçek modelle henüz çalıştırılmadı.
 
 ## Klasörler
 
@@ -70,6 +70,20 @@ Aşağıdaki ölçüt ilk sonuçlar görüldükten sonra (26 Aralık 2026) eklen
 Bu bölüm, istem ve üretim parametreleri ilk gerçek model çağrısından önce commit'lenir.
 
 **Akış.** Model; olayı, günün önceki kayıtlarını, `DayState`'i ve mevcut planı görür. `expected`, `userResponse`, sonraki olaylar ve olay türü (`type`) gösterilmez; `olagan` türü beklenen sonucu ele verirdi. Çıktı B ile aynı `Proposal` biçimine çevrilir ve aynı denetleyiciden geçer. Sunulamayan öneri, ihlal listesiyle en fazla 2 kez yeniden üretilir. 3 denemede de geçerli öneri çıkmazsa plan korunur ve olay başarısız olarak kaydedilir.
+
+**Model ayarları** (`src/conditions/c/config.ts`, istem `src/conditions/c/prompt.ts`):
+
+| Ayar | Değer |
+| :- | :- |
+| Sağlayıcı ve uç nokta | OpenAI, Responses API |
+| Model | `gpt-6.2-sol`. OpenAI bu model için tarihli sürüm yayımlamıyor; yanıtta bildirilen model adı da kaydedilir. |
+| `reasoning.effort` | `medium` |
+| `max_output_tokens` | 16000 |
+| `store` | `false` |
+| `temperature`, `top_p` | Gönderilmez; model desteklemiyor. Çıktı değişkenliği sıcaklıkla denetlenemez, tekrarlarla ölçülür. |
+| Çıktı | Yapılandırılmış çıktı (`json_schema`, `strict`) |
+
+Değerler 26 Aralık 2026'da OpenAI dokümanından doğrulandı: [model sayfası](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [desteklenmeyen parametreler](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra), [yapılandırılmış çıktı](https://developers.openai.com/api/docs/guides/structured-outputs).
 
 **Tekrar.** Her senaryo baştan sona 5 kez çalışır (45 olay). Bir tekrar 3 senaryonun 9 olayıdır. A/B ölçütleri her tekrar için hesaplanır; ortalama, standart sapma, en düşük, ortanca ve en yüksek değer verilir. Formdaki senaryo ortancaları `c/scenario-medians.csv` dosyasındadır.
 
