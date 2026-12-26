@@ -6,7 +6,8 @@ import type { Scenario } from "../src/types.ts";
 const readJson = (path: string) =>
   JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const listJson = (dir: string) =>
-  readdirSync(new URL(`../${dir}/`, import.meta.url)).filter((f) => f.endsWith(".json")).sort();
+  readdirSync(new URL(`../${dir}/`, import.meta.url)).filter((f) => f.endsWith(".json"))
+    .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
 
 const ajv = new Ajv2020({ allErrors: true, strict: true });
 for (const file of listJson("schemas")) ajv.addSchema(readJson(`schemas/${file}`));
@@ -21,13 +22,13 @@ it("tüm şemalar derlenir", () => {
   }
 });
 
-it("üç senaryo altı olay türünü ve dokuz olayı kapsar", () => {
+it("on senaryo altı olay türünü ve 27 olayı kapsar", () => {
   const all = listJson("scenarios").map((f) => readJson(`scenarios/${f}`) as Scenario);
   const events = all.flatMap((s) => s.events);
-  expect(all.map((s) => s.id)).toEqual(["S1", "S2", "S3"]);
+  expect(all.map((s) => s.id)).toEqual(["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10"]);
   expect(new Set(events.map((e) => e.type)).size).toBe(6);
-  expect(events).toHaveLength(9);
-  expect(events.filter((e) => e.expected.updateNeeded)).toHaveLength(3);
+  expect(events).toHaveLength(27);
+  expect(events.filter((e) => e.expected.updateNeeded)).toHaveLength(11);
 });
 
 describe.each(listJson("scenarios"))("%s", (file) => {

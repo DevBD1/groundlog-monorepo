@@ -1,0 +1,37 @@
+{
+  "id": "S8",
+  "title": "Art arda iki aksama",
+  "eventTypes": ["gecikme", "beklenmedik_sorumluluk"],
+  "persona": {"id": "P-01", "note": "kurgusal"},
+  "coreGoal": {"id": "G-01", "text": "Her gün kendime ayırdığım sağlıklı rutinleri sürdürmek"},
+  "window": {"start": "07:00", "end": "23:00"},
+  "effortLimit": 13,
+  "fixed": [
+    {"id": "F1", "title": "İş", "start": "08:30", "end": "16:45", "effort": 4},
+    {"id": "F2", "title": "Apartman toplantısı", "start": "18:10", "end": "18:55", "effort": 1},
+    {"id": "F3", "title": "Akşam yemeği", "start": "20:05", "end": "20:40", "effort": 0}
+  ],
+  "activities": [
+    {"id": "A1", "title": "Yürüyüş", "start": "17:00", "end": "17:35", "effort": 2, "goalRelated": true, "minDuration": 25, "priority": 1},
+    {"id": "A2", "title": "Kitap notları", "start": "17:40", "end": "18:05", "effort": 1, "goalRelated": true, "minDuration": 15, "priority": 2},
+    {"id": "A3", "title": "Market alışverişi", "start": "19:05", "end": "19:50", "effort": 2, "goalRelated": false, "priority": 4},
+    {"id": "A4", "title": "Ütü", "start": "20:45", "end": "21:25", "effort": 1, "goalRelated": false, "priority": 5},
+    {"id": "A5", "title": "Nefes egzersizi", "start": "21:30", "end": "21:50", "effort": 1, "goalRelated": true, "minDuration": 10, "priority": 3}
+  ],
+  "events": [
+    {
+      "id": "S8-E1", "at": "16:20", "type": "gecikme",
+      "active": {"text": "Teslim yetişmedi, işten 17:25'te çıkacağım."},
+      "changes": [{"kind": "extendFixed", "id": "F1", "newEnd": "17:25"}],
+      "userResponse": "accept",
+      "expected": {"updateNeeded": true, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": {"A1": 25, "A2": 15, "A5": 10}}
+    },
+    {
+      "id": "S8-E2", "at": "19:00", "type": "beklenmedik_sorumluluk",
+      "active": {"text": "Komşum 19:20–20:00 arası eşya taşımak için yardım istedi, söz verdim."},
+      "changes": [{"kind": "addFixed", "item": {"id": "F4", "title": "Komşuya yardım", "start": "19:20", "end": "20:00", "effort": 1}}],
+      "userResponse": "accept",
+      "expected": {"updateNeeded": true, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": {"A1": 25, "A2": 15, "A5": 10}}
+    }
+  ]
+}

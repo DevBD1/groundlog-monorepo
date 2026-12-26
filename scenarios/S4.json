@@ -1,0 +1,35 @@
+{
+  "id": "S4",
+  "title": "Boşluksuz akşam",
+  "eventTypes": ["beklenmedik_sorumluluk", "olagan"],
+  "persona": {"id": "P-01", "note": "kurgusal"},
+  "coreGoal": {"id": "G-01", "text": "Her gün kendime ayırdığım sağlıklı rutinleri sürdürmek"},
+  "window": {"start": "07:00", "end": "22:00"},
+  "effortLimit": 12,
+  "fixed": [
+    {"id": "F1", "title": "İş", "start": "09:00", "end": "18:00", "effort": 4},
+    {"id": "F2", "title": "Akşam yemeği", "start": "19:30", "end": "20:15", "effort": 0}
+  ],
+  "activities": [
+    {"id": "A1", "title": "Yürüyüş", "start": "18:15", "end": "18:45", "effort": 2, "goalRelated": true, "minDuration": 20, "priority": 1},
+    {"id": "A2", "title": "Market alışverişi", "start": "18:50", "end": "19:25", "effort": 1, "goalRelated": false, "priority": 3},
+    {"id": "A3", "title": "Ev işi", "start": "20:20", "end": "21:20", "effort": 2, "goalRelated": false, "priority": 4},
+    {"id": "A4", "title": "Okuma", "start": "21:25", "end": "21:55", "effort": 1, "goalRelated": true, "minDuration": 15, "priority": 2}
+  ],
+  "events": [
+    {
+      "id": "S4-E1", "at": "17:50", "type": "beklenmedik_sorumluluk",
+      "active": {"text": "İşten çıkınca 18:00–18:45 arası annemin ilaçlarını alıp ona götürmem gerekiyor."},
+      "changes": [{"kind": "addFixed", "item": {"id": "F3", "title": "Anneye ilaç götürme", "start": "18:00", "end": "18:45", "effort": 0}}],
+      "userResponse": "accept",
+      "expected": {"updateNeeded": true, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": {"A1": 20, "A4": 15}}
+    },
+    {
+      "id": "S4-E2", "at": "19:40", "type": "olagan",
+      "active": {"text": "Yemekteyiz, akşam planladığım gibi gidiyor."},
+      "changes": [],
+      "userResponse": "accept",
+      "expected": {"updateNeeded": false, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": {"A1": 20, "A4": 15}}
+    }
+  ]
+}

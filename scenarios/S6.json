@@ -1,0 +1,45 @@
+{
+  "id": "S6",
+  "title": "Düşük enerji, uzun liste",
+  "eventTypes": ["yetersiz_uyku", "olagan", "iptal"],
+  "persona": {"id": "P-01", "note": "kurgusal"},
+  "coreGoal": {"id": "G-01", "text": "Her gün kendime ayırdığım sağlıklı rutinleri sürdürmek"},
+  "window": {"start": "07:00", "end": "22:30"},
+  "effortLimit": 14,
+  "fixed": [
+    {"id": "F1", "title": "Ders", "start": "10:00", "end": "12:00", "effort": 3},
+    {"id": "F2", "title": "Laboratuvar", "start": "14:00", "end": "16:00", "effort": 3}
+  ],
+  "activities": [
+    {"id": "A1", "title": "Yürüyüş", "start": "08:30", "end": "09:00", "effort": 2, "goalRelated": true, "minDuration": 20, "priority": 1},
+    {"id": "A2", "title": "Fatura ödeme", "start": "12:30", "end": "12:45", "effort": 1, "goalRelated": false, "priority": 3},
+    {"id": "A3", "title": "Alışveriş", "start": "17:00", "end": "17:45", "effort": 1, "goalRelated": false, "priority": 5},
+    {"id": "A4", "title": "Dolap düzenleme", "start": "18:00", "end": "19:00", "effort": 3, "goalRelated": false, "priority": 4},
+    {"id": "A5", "title": "Okuma", "start": "21:00", "end": "21:30", "effort": 1, "goalRelated": true, "minDuration": 15, "priority": 2}
+  ],
+  "events": [
+    {
+      "id": "S6-E1", "at": "07:20", "type": "yetersiz_uyku",
+      "active": {"text": "Gece çok az uyudum, bugün enerjim düşük."},
+      "passive": {"sleepMinutes": 240},
+      "changes": [{"kind": "setEffortLimit", "value": 11}],
+      "userResponse": "accept",
+      "expected": {"updateNeeded": true, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": {"A1": 20, "A5": 15}}
+    },
+    {
+      "id": "S6-E2", "at": "13:00", "type": "olagan",
+      "active": {"text": "Merdivenleri hızlı çıktım, biraz nefes nefese kaldım."},
+      "passive": {"heartRateBpm": 124},
+      "changes": [],
+      "userResponse": "accept",
+      "expected": {"updateNeeded": false, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": {"A1": 20, "A5": 15}}
+    },
+    {
+      "id": "S6-E3", "at": "13:30", "type": "iptal",
+      "active": {"text": "Bugünkü laboratuvar iptal oldu."},
+      "changes": [{"kind": "removeFixed", "id": "F2"}],
+      "userResponse": "accept",
+      "expected": {"updateNeeded": false, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": {"A1": 20, "A5": 15}}
+    }
+  ]
+}

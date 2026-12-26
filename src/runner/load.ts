@@ -4,7 +4,8 @@ import type { Scenario } from "../types.ts";
 
 const root = new URL("../../", import.meta.url);
 const readJson = (path: string) => JSON.parse(readFileSync(new URL(path, root), "utf8"));
-const listJson = (dir: string) => readdirSync(new URL(dir, root)).filter((f) => f.endsWith(".json")).sort();
+const listJson = (dir: string) => readdirSync(new URL(dir, root)).filter((f) => f.endsWith(".json"))
+  .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
 
 const ajv = new Ajv2020({ allErrors: true, strict: true });
 for (const file of listJson("schemas/")) ajv.addSchema(readJson(`schemas/${file}`));

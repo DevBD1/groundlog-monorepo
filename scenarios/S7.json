@@ -1,0 +1,41 @@
+{
+  "id": "S7",
+  "title": "Boşalan öğleden sonra",
+  "eventTypes": ["iptal", "konum_degisikligi", "olagan"],
+  "persona": {"id": "P-01", "note": "kurgusal"},
+  "coreGoal": {"id": "G-01", "text": "Her gün kendime ayırdığım sağlıklı rutinleri sürdürmek"},
+  "window": {"start": "08:00", "end": "22:00"},
+  "effortLimit": 8,
+  "fixed": [
+    {"id": "F1", "title": "İş", "start": "09:00", "end": "13:00", "effort": 3},
+    {"id": "F2", "title": "Diş randevusu", "start": "15:00", "end": "16:00", "effort": 1}
+  ],
+  "activities": [
+    {"id": "A1", "title": "Yürüyüş", "start": "17:00", "end": "17:30", "effort": 2, "goalRelated": true, "minDuration": 20, "priority": 1},
+    {"id": "A2", "title": "Resim yapma", "start": "20:00", "end": "20:40", "effort": 1, "goalRelated": true, "minDuration": 20, "priority": 2}
+  ],
+  "events": [
+    {
+      "id": "S7-E1", "at": "11:00", "type": "iptal",
+      "active": {"text": "Diş randevum başka güne alındı, öğleden sonram boşaldı."},
+      "changes": [{"kind": "removeFixed", "id": "F2"}],
+      "userResponse": "accept",
+      "expected": {"updateNeeded": false, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": {"A1": 20, "A2": 20}}
+    },
+    {
+      "id": "S7-E2", "at": "14:00", "type": "konum_degisikligi",
+      "passive": {"location": {"placeTypeHints": ["park", "spor salonu"], "accuracyM": 80}},
+      "changes": [],
+      "userResponse": "accept",
+      "expected": {"updateNeeded": false, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": {"A1": 20, "A2": 20}}
+    },
+    {
+      "id": "S7-E3", "at": "16:30", "type": "olagan",
+      "active": {"text": "Biraz yorgunum ama akşam planım bana uygun."},
+      "passive": {"sleepMinutes": 330},
+      "changes": [],
+      "userResponse": "accept",
+      "expected": {"updateNeeded": false, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": {"A1": 20, "A2": 20}}
+    }
+  ]
+}
