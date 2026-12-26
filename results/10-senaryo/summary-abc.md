@@ -8,7 +8,7 @@ C sütunu tekrarların ortalamasıdır; parantezde en düşük–en yüksek değ
 | :- | :- | :- | :- |
 | Kısıt ihlali sayısı | 16 | 2 | 2 (2–2; SS 0) |
 | Tekil kısıt ihlali sayısı* | 12 | 2 | 2 (2–2; SS 0) |
-| Kısıt ihlali oranı | %51,8 | %7,4 | %7,4 (%7,4–%7,4; SS %0,0) |
+| Kısıt ihlali oranı | %51,9 | %7,4 | %7,4 (%7,4–%7,4; SS %0,0) |
 | Hedef etkinlik korunma oranı | %100,0 | %92,9 | %100,0 (%100,0–%100,0; SS %0,0) |
 | Uygulanabilir korunma oranı | %69,6 | %87,5 | %94,6 (%94,6–%94,6; SS %0,0) |
 | Gereksiz değişiklik oranı | %0,0 | %0,0 | %0,0 (%0,0–%0,0; SS %0,0) |

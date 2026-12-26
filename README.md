@@ -6,7 +6,7 @@ Tüm senaryolar kurgusaldır. Gerçek kişi veya kişisel sağlık verisi kullan
 
 ## Durum
 
-JSON şemaları ve 10 senaryo (S1–S10) yazıldı. Kural denetleyici, A ve B koşulları ve senaryo koşucusu çalışıyor. S1–S3 ön testinde C koşulu `gpt-6.1-sol` ile 26 Aralık 2026'da çalıştırıldı; sonuçlar `results/summary-abc.md` dosyasındadır.
+JSON şemaları ve 10 senaryo (S1–S10) yazıldı. Kural denetleyici, A ve B koşulları ve senaryo koşucusu çalışıyor. S1–S3 ön testinde C koşulu `gpt-6.1-sol` ile 26 Aralık 2026'da çalıştırıldı; sonuçlar `results/summary-abc.md` dosyasındadır. 10 senaryoluk A/B/C koşusu aynı gün `gpt-6.2-sol` ile yapıldı; sonuçlar `results/10-senaryo/summary-abc.md` dosyasındadır.
 
 ## Klasörler
 
@@ -80,7 +80,7 @@ Bu bölüm, istem ve üretim parametreleri ilk gerçek model çağrısından ön
 | `reasoning.effort` | `medium` |
 | `max_output_tokens` | 16000 |
 | `store` | `false` |
-| `temperature`, `top_p` | Gönderilmez; model desteklemiyor. Çıktı değişkenliği sıcaklıkla denetlenemez, tekrarlarla ölçülür. `gpt-6.1-sol` yanıtları sabit olarak `temperature: 1`, `top_p: 0.98` bildiriyor. |
+| `temperature`, `top_p` | Gönderilmez; model desteklemiyor. Çıktı değişkenliği sıcaklıkla denetlenemez, tekrarlarla ölçülür. Yanıtlarda bildirilen sabit değerler: `gpt-6.2-sol` için `temperature: 1`, `top_p: 1`; `gpt-6.1-sol` için `temperature: 1`, `top_p: 0.98`. |
 | Çıktı | Yapılandırılmış çıktı (`json_schema`, `strict`) |
 
 Değerler 26 Aralık 2026'da OpenAI dokümanından doğrulandı: model sayfaları ([6.2](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [6.1](https://developers.openai.com/api/docs/models/gpt-6.1-sol)), desteklenmeyen parametreler ([6.2](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra), [6.1](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra)), [yapılandırılmış çıktı](https://developers.openai.com/api/docs/guides/structured-outputs).
@@ -122,4 +122,4 @@ S1–S3'te B ve C bütün ortak ölçütlerde aynı sonucu verdi (`results/summa
 
 B'ye verilmeyen bir kısıt yoktur: her kısıt `changes` alanıyla iki koşula da yapılandırılmış olarak iletilir. `active.text` ve `passive` yalnızca C'ye gider ve ek kısıt taşımaz.
 
-**Ek ölçüt, fazladan değişiklik:** Formdaki "gereksiz değişikliklerden kaçınma" beklentisini, güncelleme gereken olaylarda ölçer. Sunulan öneride değiştirilen etkinlik sayısından, o anki plan için gereken en az sayı (`src/runner/min-change.ts`) çıkarılır; sunulan öneri başına ortalaması verilir. En az sayı, bütün hedef etkinlikler asgari süresiyle korunarak hesaplanır. Değer eksi çıkarsa öneri, bir hedef etkinliği korumadan daha az değişiklik yapmıştır; bu yüzden hedef korunma oranıyla birlikte okunur. En az sayının bulunamadığı olaylar ortalamaya girmez ve sayısı ayrıca verilir. S4–S10 koşusundan önce tanımlandı.
+**Ek ölçüt, fazladan değişiklik:** Formdaki "gereksiz değişikliklerden kaçınma" beklentisini, güncelleme gereken olaylarda ölçer. Sunulan öneride değiştirilen etkinlik sayısından, o anki plan için gereken en az sayı (`src/runner/min-change.ts`) çıkarılır; sunulan öneri başına ortalaması verilir. En az sayı, bütün hedef etkinlikler asgari süresiyle korunarak hesaplanır. Değer eksi çıkarsa öneri, bir hedef etkinliği korumadan daha az değişiklik yapmıştır; bu yüzden hedef korunma oranıyla birlikte okunur. En az sayının bulunamadığı olaylar ortalamaya girmez ve sayısı ayrıca verilir. S4–S10 koşusundan önce tanımlandı. Ortalama, eksi ve artı değerleri birbirini götürebildiği için senaryo tablosuyla birlikte okunmalıdır; B'nin 0 ortalaması S4'teki -1 ile S6'daki +1'den gelir.
