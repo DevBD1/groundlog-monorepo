@@ -1,6 +1,7 @@
 import type { Operation } from "../types.ts";
 import type { CEventResult } from "./run-c.ts";
 import { eventRow, ratio, summaryRow, type Row } from "./report.ts";
+import type { EventResult } from "./run.ts";
 
 const opText = (o: Operation) => (o.op === "move" ? `${o.activityId}→${o.start}–${o.end}` : `${o.activityId} çıkar`);
 const opsText = (ops: Operation[]) => ops.map(opText).sort().join("; ");
@@ -85,7 +86,7 @@ const columnSpread = (rows: Row[], column: string): Stats | null => {
   return values.length ? spread(values) : null;
 };
 
-/** Her tekrar bir satır (3 senaryo, 9 olay), ardından tekrarlar arası dağılım. */
+/** Her tekrar bir satır (tüm senaryolar), ardından tekrarlar arası dağılım. */
 export function cSummaryRows(all: CEventResult[]): Row[] {
   const reps = by(all, (r) => r.repetition).map(([rep, rows]): Row => ({ repetition: rep, ...metricsRow(rows) }));
   const columns = Object.keys(reps[0]!).filter((c) => c !== "repetition");
@@ -102,6 +103,21 @@ export const scenarioMedianRows = (all: CEventResult[]): Row[] =>
     const median = cSummaryRows(rows).find((r) => r["repetition"] === "median")!;
     const { repetition: _r, ...metrics } = median;
     return { scenario, repetitions: new Set(rows.map((r) => r.repetition)).size, ...metrics };
+  });
+
+const SCENARIO_COLUMNS = [
+  "constraint_violations", "goal_preservation", "goal_feasible", "unnecessary_change_rate", "missed_update_rate", "extra_changes",
+] as const;
+
+/** Senaryo bazında A, B ve C; C değeri tekrarların ortancasıdır (form). */
+export const scenarioAbcRows = (ab: EventResult[], c: CEventResult[]): Row[] =>
+  scenarioMedianRows(c).flatMap((median) => {
+    const own = ab.filter((r) => r.scenario === median["scenario"]);
+    const pick = (condition: string, r: Row): Row => ({
+      scenario: median["scenario"]!, condition,
+      ...Object.fromEntries(SCENARIO_COLUMNS.map((k) => [k, r[k] === "" ? "" : Number(r[k])])),
+    });
+    return [pick("A", summaryRow("A", own)), pick("B", summaryRow("B", own)), pick("C", median)];
   });
 
 /** Aynı olayda tekrarların son kararı ne kadar örtüşüyor. */
@@ -127,7 +143,9 @@ const comma = (n: number, digits = 1) => n.toFixed(digits).replace(".", ",");
 const pct = (n: number) => `%${comma(n * 100)}`;
 
 /** Rapora aktarılacak A/B/C tablosu. A ve B değerleri summary.csv'dekilerle aynıdır. */
-export function abcMarkdown(a: Row, b: Row, all: CEventResult[], info: { model: string; apiErrors: number }): string {
+export function abcMarkdown(
+  a: Row, b: Row, abResults: EventResult[], all: CEventResult[], info: { model: string; apiErrors: number },
+): string {
   const reps = cSummaryRows(all).filter((r) => typeof r["repetition"] === "number");
   const cell = (column: string, f: (n: number) => string) => {
     const s = columnSpread(reps, column);
@@ -144,7 +162,7 @@ export function abcMarkdown(a: Row, b: Row, all: CEventResult[], info: { model: 
   return [
     "# A/B/C ön test özeti",
     "",
-    `3 kurgusal senaryo, 9 olay. A ve B birer kez, C her senaryoda baştan sona ${reps.length} kez çalıştırıldı (${all.length} olay). C modeli: \`${info.model}\`. Beklenen sonuçlar danışman ön incelemesi yapılmadan sabitlendi. Sonuçlar betimleyicidir; genellenemez.`,
+    `${new Set(all.map((r) => r.scenario)).size} kurgusal senaryo, ${a["events"]} olay. A ve B birer kez, C her senaryoda baştan sona ${reps.length} kez çalıştırıldı (${all.length} olay). C modeli: \`${info.model}\`. Beklenen sonuçlar danışman ön incelemesi yapılmadan sabitlendi. Sonuçlar betimleyicidir; genellenemez.`,
     "",
     "C sütunu tekrarların ortalamasıdır; parantezde en düşük–en yüksek değer ve standart sapma (SS) vardır.",
     "",
@@ -157,6 +175,7 @@ export function abcMarkdown(a: Row, b: Row, all: CEventResult[], info: { model: 
     line("Uygulanabilir korunma oranı", "goal_feasible", pct),
     line("Gereksiz değişiklik oranı", "unnecessary_change_rate", pct),
     line("Kaçırılan güncelleme oranı", "missed_update_rate", pct),
+    line("Fazladan değişiklik (öneri başına)", "extra_changes", num),
     line("R-G1 ihlali", "rg1", num),
     line("R-O1 ihlali", "ro1", num),
     "",
@@ -172,6 +191,18 @@ export function abcMarkdown(a: Row, b: Row, all: CEventResult[], info: { model: 
     cLine("3 denemede başarısız olay oranı", "failed_event_rate", c.failed_events, c.events, pct),
     "",
     `Model hataları: ${c.rule_violation_outputs} kural ihlalli öneri, ${c.invalid_outputs} geçersiz çıktı. API hataları (model denemesi sayılmaz): ${info.apiErrors} başarısız istek.`,
+    "",
+    "## Senaryo bazında",
+    "",
+    "Hücreler A / B / C sırasındadır; C, tekrarların ortancasıdır.",
+    "",
+    "| Senaryo | Kısıt ihlali | Hedef korunması | Uygulanabilir korunma | Gereksiz değişiklik | Fazladan değişiklik |",
+    "| :- | :- | :- | :- | :- | :- |",
+    ...by(scenarioAbcRows(abResults, all), (r) => r["scenario"]).map(([scenario, rows]) => {
+      const cells = (k: string, f: (n: number) => string) =>
+        rows.map((r) => (r[k] === "" ? "-" : f(Number(r[k])))).join(" / ");
+      return `| ${scenario} | ${cells("constraint_violations", num)} | ${cells("goal_preservation", pct)} | ${cells("goal_feasible", pct)} | ${cells("unnecessary_change_rate", pct)} | ${cells("extra_changes", num)} |`;
+    }),
     "",
     "## Tekrarlar arası tutarlılık",
     "",

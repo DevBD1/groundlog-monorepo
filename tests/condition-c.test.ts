@@ -5,7 +5,8 @@ import { assertValid, loadScenarios } from "../src/runner/load.ts";
 import { abcMarkdown, cCounts, consistencyRows, cSummaryRows, scenarioMedianRows, spread } from "../src/runner/report-c.ts";
 import { summaryRow } from "../src/runner/report.ts";
 import { MAX_API_TRIES, runScenarioC, type RawCall } from "../src/runner/run-c.ts";
-import { beginEvent, initialPlan, initialState } from "../src/runner/run.ts";
+import { planA } from "../src/conditions/a/index.ts";
+import { beginEvent, initialPlan, initialState, runScenario } from "../src/runner/run.ts";
 import type { Operation, Scenario } from "../src/types.ts";
 
 const [s1, s2, s3] = loadScenarios() as [Scenario, Scenario, Scenario];
@@ -136,14 +137,14 @@ it("C ölçütleri elle hesaplanan değerleri verir", async () => {
   expect(summary.map((r) => r["repetition"])).toEqual([1, 2, "mean", "sd", "min", "median", "max"]);
   expect(summary[1]).toMatchObject({
     unnecessary_change_rate: "0.5000", missed_update_rate: "0.0000", first_try_valid_rate: "0.0000",
-    not_presentable_rate: "0.8000", mean_attempts_valid: "2.0000", failed_event_rate: "0.3333",
+    extra_changes: "0.0000", not_presentable_rate: "0.8000", mean_attempts_valid: "2.0000", failed_event_rate: "0.3333",
   });
   expect(summary[2]).toMatchObject({ mean_attempts_valid: "1.5000" });
   expect(scenarioMedianRows(rows)).toHaveLength(1);
   expect(consistencyRows(rows)[0]).toMatchObject({ event: "S1-E1", distinct_decisions: 1, agreement: "1.0000" });
   expect(consistencyRows(rows)[1]).toMatchObject({ distinct_decisions: 2, most_common_count: 1 });
   const ab = summaryRow("C", rows);
-  expect(abcMarkdown(ab, ab, rows, { model: "mock", apiErrors: 0 })).toContain("| %33,3 (1/3) |");
+  expect(abcMarkdown(ab, ab, runScenario(s1, "A", planA), rows, { model: "mock", apiErrors: 0 })).toContain("| %33,3 (1/3) |");
 });
 
 it("yayılım örneklem standart sapmasını kullanır", () => {

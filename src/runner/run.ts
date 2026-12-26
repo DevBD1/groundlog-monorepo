@@ -1,5 +1,6 @@
 import type { Planner } from "../conditions/planner.ts";
 import { checkPlan, checkProposal, fixedConflicts, meetsMinimum, outsideWindow } from "../rules/index.ts";
+import { minimumChanges } from "./min-change.ts";
 import type { Change, DayState, Plan, Proposal, RuleId, Scenario, ScenarioEvent, Violation } from "../types.ts";
 
 export type Condition = "A" | "B" | "C";
@@ -18,6 +19,8 @@ export interface EventResult {
   goalOk: number;
   goalTotal: number;
   goalFeasibleOk: number;
+  /** Öneriden önceki plan için gereken en az değişiklik; çözüm yoksa null. */
+  minChanges: number | null;
 }
 
 export function initialPlan(s: Scenario): Plan {
@@ -104,6 +107,7 @@ export function finishEvent(
     goalOk: kept.length,
     goalTotal: goals.length,
     goalFeasibleOk: feasible.length,
+    minChanges: minimumChanges(before, state),
   };
 }
 
