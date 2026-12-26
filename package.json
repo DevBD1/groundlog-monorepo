@@ -10,7 +10,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "scenarios": "node src/runner/main.ts"
+    "scenarios": "node src/runner/main.ts",
+    "scenarios:c": "node --env-file-if-exists=.env src/runner/main-c.ts"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",

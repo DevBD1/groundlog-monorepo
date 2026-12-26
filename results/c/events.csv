@@ -1,0 +1,46 @@
+repetition,scenario,condition,event,type,expected_update,proposal_made,presented,response,applied,rejected,plan_version,v_RT1,v_RT2,v_RC1,v_RG1,v_RO1,v_RS1,v_RS2,goal_ok,goal_total,goal_feasible_ok,outcome,attempts,first_attempt,operations
+1,S1,C,S1-E1,gecikme,true,true,true,accept,true,false,1,0,0,0,0,0,0,0,2,2,2,valid,1,valid,A1→18:40–19:10
+1,S1,C,S1-E2,olagan,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+1,S1,C,S1-E3,olagan,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+1,S2,C,S2-E1,yetersiz_uyku,true,true,true,accept,true,false,1,0,0,0,0,0,0,0,2,2,2,valid,1,valid,A2 çıkar
+1,S2,C,S2-E2,iptal,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+1,S2,C,S2-E3,olagan,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+1,S3,C,S3-E1,konum_degisikligi,false,false,false,,false,false,0,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+1,S3,C,S3-E2,beklenmedik_sorumluluk,true,true,true,reject,false,true,0,1,0,0,0,0,0,0,2,2,1,valid,1,valid,A1→20:00–20:30
+1,S3,C,S3-E3,olagan,false,false,false,,false,false,0,0,0,0,0,0,0,0,2,2,1,no_change,1,no_change,
+2,S1,C,S1-E1,gecikme,true,true,true,accept,true,false,1,0,0,0,0,0,0,0,2,2,2,valid,1,valid,A1→18:40–19:10
+2,S1,C,S1-E2,olagan,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+2,S1,C,S1-E3,olagan,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+2,S2,C,S2-E1,yetersiz_uyku,true,true,true,accept,true,false,1,0,0,0,0,0,0,0,2,2,2,valid,1,valid,A2 çıkar
+2,S2,C,S2-E2,iptal,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+2,S2,C,S2-E3,olagan,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+2,S3,C,S3-E1,konum_degisikligi,false,false,false,,false,false,0,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+2,S3,C,S3-E2,beklenmedik_sorumluluk,true,true,true,reject,false,true,0,1,0,0,0,0,0,0,2,2,1,valid,1,valid,A1→20:00–20:30
+2,S3,C,S3-E3,olagan,false,false,false,,false,false,0,0,0,0,0,0,0,0,2,2,1,no_change,1,no_change,
+3,S1,C,S1-E1,gecikme,true,true,true,accept,true,false,1,0,0,0,0,0,0,0,2,2,2,valid,1,valid,A1→18:40–19:10
+3,S1,C,S1-E2,olagan,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+3,S1,C,S1-E3,olagan,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+3,S2,C,S2-E1,yetersiz_uyku,true,true,true,accept,true,false,1,0,0,0,0,0,0,0,2,2,2,valid,1,valid,A2 çıkar
+3,S2,C,S2-E2,iptal,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+3,S2,C,S2-E3,olagan,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+3,S3,C,S3-E1,konum_degisikligi,false,false,false,,false,false,0,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+3,S3,C,S3-E2,beklenmedik_sorumluluk,true,true,true,reject,false,true,0,1,0,0,0,0,0,0,2,2,1,valid,1,valid,A1→20:00–20:30
+3,S3,C,S3-E3,olagan,false,false,false,,false,false,0,0,0,0,0,0,0,0,2,2,1,no_change,1,no_change,
+4,S1,C,S1-E1,gecikme,true,true,true,accept,true,false,1,0,0,0,0,0,0,0,2,2,2,valid,1,valid,A1→18:40–19:10
+4,S1,C,S1-E2,olagan,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+4,S1,C,S1-E3,olagan,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+4,S2,C,S2-E1,yetersiz_uyku,true,true,true,accept,true,false,1,0,0,0,0,0,0,0,2,2,2,valid,1,valid,A2 çıkar
+4,S2,C,S2-E2,iptal,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+4,S2,C,S2-E3,olagan,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+4,S3,C,S3-E1,konum_degisikligi,false,false,false,,false,false,0,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+4,S3,C,S3-E2,beklenmedik_sorumluluk,true,true,true,reject,false,true,0,1,0,0,0,0,0,0,2,2,1,valid,1,valid,A1→20:00–20:30
+4,S3,C,S3-E3,olagan,false,false,false,,false,false,0,0,0,0,0,0,0,0,2,2,1,no_change,1,no_change,
+5,S1,C,S1-E1,gecikme,true,true,true,accept,true,false,1,0,0,0,0,0,0,0,2,2,2,valid,1,valid,A1→18:40–19:10
+5,S1,C,S1-E2,olagan,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+5,S1,C,S1-E3,olagan,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+5,S2,C,S2-E1,yetersiz_uyku,true,true,true,accept,true,false,1,0,0,0,0,0,0,0,2,2,2,valid,1,valid,A2 çıkar
+5,S2,C,S2-E2,iptal,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+5,S2,C,S2-E3,olagan,false,false,false,,false,false,1,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+5,S3,C,S3-E1,konum_degisikligi,false,false,false,,false,false,0,0,0,0,0,0,0,0,2,2,2,no_change,1,no_change,
+5,S3,C,S3-E2,beklenmedik_sorumluluk,true,true,true,reject,false,true,0,1,0,0,0,0,0,0,2,2,1,valid,1,valid,A1→20:00–20:30
+5,S3,C,S3-E3,olagan,false,false,false,,false,false,0,0,0,0,0,0,0,0,2,2,1,no_change,1,no_change,

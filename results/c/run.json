@@ -1,0 +1,42 @@
+{
+  "codeCommit": "e2909bdca7d6cb6ea148f7456d313ff2c24e1aba",
+  "expectedResultsCommit": "d5f68aa281763b4f7e40882e65661d55d93fef62",
+  "node": "v26.13.1",
+  "startedAt": "2026-12-26T16:24:19.571Z",
+  "finishedAt": "2026-12-26T16:26:54.325Z",
+  "provider": "openai",
+  "model": "gpt-6.1-sol",
+  "modelVersionsReported": [
+    "gpt-6.1-sol"
+  ],
+  "params": {
+    "reasoning": {
+      "effort": "medium"
+    },
+    "max_output_tokens": 16000,
+    "store": false
+  },
+  "repetitions": 5,
+  "maxAttempts": 3,
+  "maxApiTries": 6,
+  "requests": 45,
+  "apiErrors": 0,
+  "counts": {
+    "events": 45,
+    "first_proposals": 15,
+    "first_proposals_valid": 15,
+    "proposals": 15,
+    "proposals_not_presentable": 0,
+    "rule_violation_outputs": 0,
+    "invalid_outputs": 0,
+    "valid_events": 15,
+    "attempts_in_valid_events": 15,
+    "failed_events": 0
+  },
+  "scenarios": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "advisorReview": false
+}

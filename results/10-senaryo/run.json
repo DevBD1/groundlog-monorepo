@@ -1,0 +1,23 @@
+{
+  "codeCommit": "d0c600de1ee1cedbcc26606e733f52c42d1c7e57",
+  "expectedResultsCommit": "2769fc55e07cfdf59954d032fc876a5f93c0829b",
+  "node": "v26.13.1",
+  "ranAt": "2026-12-26T17:18:14.833Z",
+  "scenarios": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10"
+  ],
+  "conditions": [
+    "A",
+    "B"
+  ],
+  "advisorReview": false
+}

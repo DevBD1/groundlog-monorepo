@@ -1,0 +1,9 @@
+fixture,expected_rule,found_rules,passed
+sabitle-cakisma,R-T1,R-T1,true
+aralik-disi,R-T2,R-T2,true
+efor-asimi,R-C1,R-C1,true
+temel-hedef-degisti,R-G1,R-G1,true
+hedef-suresi-kisa,R-G2,R-G2,true
+ust-uste-etkinlik,R-S1,R-S1,true
+gecmise-dokunma,R-S2,R-S2,true
+temiz,,,true

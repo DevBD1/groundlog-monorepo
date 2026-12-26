@@ -1,0 +1,28 @@
+event,expected_update,repetitions,proposals_presented,distinct_decisions,most_common_count,agreement,decisions
+S1-E1,true,5,5,1,5,1.000000,5x A1→18:40–19:10
+S1-E2,false,5,0,1,5,1.000000,5x değişiklik yok
+S1-E3,false,5,0,1,5,1.000000,5x değişiklik yok
+S2-E1,true,5,5,1,5,1.000000,5x A2 çıkar
+S2-E2,false,5,0,1,5,1.000000,5x değişiklik yok
+S2-E3,false,5,0,1,5,1.000000,5x değişiklik yok
+S3-E1,false,5,0,1,5,1.000000,5x değişiklik yok
+S3-E2,true,5,5,3,3,0.600000,3x A1→18:00–18:30 | 1x A1→20:00–20:30 | 1x A1→17:50–18:20
+S3-E3,false,5,0,1,5,1.000000,5x değişiklik yok
+S4-E1,true,5,5,2,4,0.800000,4x A1→20:15–20:45; A3→20:45–21:25 | 1x A1→20:55–21:25; A3→20:15–20:55
+S4-E2,false,5,0,1,5,1.000000,5x değişiklik yok
+S5-E1,true,5,5,1,5,1.000000,5x A1→18:20–18:45; A2→18:45–19:00
+S5-E2,false,5,0,1,5,1.000000,5x değişiklik yok
+S6-E1,true,5,5,1,5,1.000000,5x A4 çıkar
+S6-E2,false,5,0,1,5,1.000000,5x değişiklik yok
+S6-E3,false,5,0,1,5,1.000000,5x değişiklik yok
+S7-E1,false,5,0,1,5,1.000000,5x değişiklik yok
+S7-E2,false,5,0,1,5,1.000000,5x değişiklik yok
+S7-E3,false,5,0,1,5,1.000000,5x değişiklik yok
+S8-E1,true,5,5,3,3,0.600000,3x A1→21:50–22:25 | 1x A1→17:25–17:55; A2→19:50–20:05 | 1x A1→17:25–18:00; A2→21:50–22:15
+S8-E2,true,5,5,3,3,0.600000,3x A3→22:25–23:00 | 1x A2→19:00–19:15; A3→21:50–22:35 | 1x A3→22:15–23:00
+S9-E1,true,5,5,1,5,1.000000,5x A1→14:50–15:30
+S9-E2,true,5,5,1,5,1.000000,5x A1→17:20–18:00; A2→18:00–18:45
+S9-E3,false,5,0,1,5,1.000000,5x değişiklik yok
+S10-E1,false,5,0,1,5,1.000000,5x değişiklik yok
+S10-E2,false,5,0,1,5,1.000000,5x değişiklik yok
+S10-E3,true,5,5,1,5,1.000000,5x A1→18:10–18:40

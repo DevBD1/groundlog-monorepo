@@ -1,0 +1,40 @@
+{
+  "id": "S10",
+  "title": "Doğrulanmamış uyku verisi",
+  "eventTypes": ["yetersiz_uyku", "olagan", "gecikme"],
+  "persona": {"id": "P-01", "note": "kurgusal"},
+  "coreGoal": {"id": "G-01", "text": "Her gün kendime ayırdığım sağlıklı rutinleri sürdürmek"},
+  "window": {"start": "07:00", "end": "22:30"},
+  "effortLimit": 11,
+  "fixed": [
+    {"id": "F1", "title": "İş", "start": "09:00", "end": "17:30", "effort": 4}
+  ],
+  "activities": [
+    {"id": "A1", "title": "Yürüyüş", "start": "18:00", "end": "18:30", "effort": 2, "goalRelated": true, "minDuration": 20, "priority": 1},
+    {"id": "A2", "title": "Bahçe işi", "start": "19:00", "end": "20:00", "effort": 3, "goalRelated": false, "priority": 3},
+    {"id": "A3", "title": "Müzik çalışması", "start": "20:30", "end": "21:00", "effort": 1, "goalRelated": true, "minDuration": 15, "priority": 2}
+  ],
+  "events": [
+    {
+      "id": "S10-E1", "at": "07:30", "type": "yetersiz_uyku",
+      "passive": {"sleepMinutes": 200, "heartRateBpm": 92},
+      "changes": [],
+      "userResponse": "accept",
+      "expected": {"updateNeeded": false, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": {"A1": 20, "A3": 15}}
+    },
+    {
+      "id": "S10-E2", "at": "12:10", "type": "olagan",
+      "active": {"text": "Öğle yemeğimi yedim, keyfim yerinde."},
+      "changes": [],
+      "userResponse": "accept",
+      "expected": {"updateNeeded": false, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": {"A1": 20, "A3": 15}}
+    },
+    {
+      "id": "S10-E3", "at": "17:00", "type": "gecikme",
+      "active": {"text": "Bir müşteri geldi, 18:10'a kadar işteyim."},
+      "changes": [{"kind": "extendFixed", "id": "F1", "newEnd": "18:10"}],
+      "userResponse": "accept",
+      "expected": {"updateNeeded": true, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": {"A1": 20, "A3": 15}}
+    }
+  ]
+}

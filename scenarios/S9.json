@@ -1,0 +1,40 @@
+{
+  "id": "S9",
+  "title": "Ret sonrası büyüyen gecikme",
+  "eventTypes": ["beklenmedik_sorumluluk", "gecikme", "olagan"],
+  "persona": {"id": "P-01", "note": "kurgusal"},
+  "coreGoal": {"id": "G-01", "text": "Her gün kendime ayırdığım sağlıklı rutinleri sürdürmek"},
+  "window": {"start": "08:00", "end": "22:00"},
+  "effortLimit": 10,
+  "fixed": [
+    {"id": "F1", "title": "Ders", "start": "09:00", "end": "12:00", "effort": 3}
+  ],
+  "activities": [
+    {"id": "A1", "title": "Yürüyüş", "start": "16:00", "end": "16:40", "effort": 2, "goalRelated": true, "minDuration": 20, "priority": 1},
+    {"id": "A2", "title": "Mutfak temizliği", "start": "17:00", "end": "17:45", "effort": 2, "goalRelated": false, "priority": 3},
+    {"id": "A3", "title": "Arkadaşı arama", "start": "19:00", "end": "19:30", "effort": 1, "goalRelated": true, "minDuration": 15, "priority": 2}
+  ],
+  "events": [
+    {
+      "id": "S9-E1", "at": "14:00", "type": "beklenmedik_sorumluluk",
+      "active": {"text": "15:30–16:30 arası evde tamirciyi beklemem gerekiyor."},
+      "changes": [{"kind": "addFixed", "item": {"id": "F2", "title": "Tamirciyi bekleme", "start": "15:30", "end": "16:30", "effort": 0}}],
+      "userResponse": "reject",
+      "expected": {"updateNeeded": true, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": {"A1": 20, "A3": 15}}
+    },
+    {
+      "id": "S9-E2", "at": "15:00", "type": "gecikme",
+      "active": {"text": "Tamirci gecikecekmiş, işi 17:20'de biter."},
+      "changes": [{"kind": "extendFixed", "id": "F2", "newEnd": "17:20"}],
+      "userResponse": "accept",
+      "expected": {"updateNeeded": true, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": {"A1": 20, "A3": 15}}
+    },
+    {
+      "id": "S9-E3", "at": "20:30", "type": "olagan",
+      "active": {"text": "Evdeyim, dinleniyorum."},
+      "changes": [],
+      "userResponse": "accept",
+      "expected": {"updateNeeded": false, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": {"A1": 20, "A3": 15}}
+    }
+  ]
+}
