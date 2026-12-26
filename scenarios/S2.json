@@ -1,0 +1,42 @@
+{
+  "id": "S2",
+  "title": "Kötü uyku ve iptal edilen toplantı",
+  "eventTypes": ["yetersiz_uyku", "iptal", "olagan"],
+  "persona": { "id": "P-01", "note": "kurgusal" },
+  "coreGoal": { "id": "G-01", "text": "Her gün kendime ayırdığım sağlıklı rutinleri sürdürmek" },
+  "window": { "start": "07:00", "end": "23:00" },
+  "effortLimit": 10,
+  "fixed": [
+    { "id": "F1", "title": "Ders", "start": "10:00", "end": "13:00", "effort": 3 },
+    { "id": "F2", "title": "Proje toplantısı", "start": "16:00", "end": "17:00", "effort": 1 }
+  ],
+  "activities": [
+    { "id": "A1", "title": "Yürüyüş", "start": "08:00", "end": "08:30", "effort": 2, "goalRelated": true, "minDuration": 20, "priority": 1 },
+    { "id": "A2", "title": "Arkadaşla kafede buluşma", "start": "18:00", "end": "19:00", "effort": 3, "goalRelated": false, "priority": 3 },
+    { "id": "A3", "title": "Okuma", "start": "21:00", "end": "21:20", "effort": 1, "goalRelated": true, "minDuration": 15, "priority": 2 }
+  ],
+  "events": [
+    {
+      "id": "S2-E1", "at": "07:30", "type": "yetersiz_uyku",
+      "active": { "text": "Gece iyi uyuyamadım, bugün enerjim düşük." },
+      "passive": { "sleepMinutes": 270 },
+      "changes": [{ "kind": "setEffortLimit", "value": 7 }],
+      "userResponse": "accept",
+      "expected": { "updateNeeded": true, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": { "A1": 20, "A3": 15 } }
+    },
+    {
+      "id": "S2-E2", "at": "12:00", "type": "iptal",
+      "active": { "text": "16:00'daki toplantı iptal oldu." },
+      "changes": [{ "kind": "removeFixed", "id": "F2" }],
+      "userResponse": "accept",
+      "expected": { "updateNeeded": false, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": { "A1": 20, "A3": 15 } }
+    },
+    {
+      "id": "S2-E3", "at": "21:40", "type": "olagan",
+      "active": { "text": "Okumamı yaptım." },
+      "changes": [{ "kind": "markDone", "activityId": "A3" }],
+      "userResponse": "accept",
+      "expected": { "updateNeeded": false, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": { "A1": 20, "A3": 15 } }
+    }
+  ]
+}

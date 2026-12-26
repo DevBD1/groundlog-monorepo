@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundlog.local/schemas/proposal.schema.json",
+  "title": "Plan önerisi",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "condition",
+    "eventId",
+    "basePlanVersion",
+    "operations"
+  ],
+  "properties": {
+    "condition": {
+      "enum": [
+        "A",
+        "B"
+      ]
+    },
+    "eventId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "basePlanVersion": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "activityId",
+              "start",
+              "end"
+            ],
+            "properties": {
+              "op": {
+                "const": "move"
+              },
+              "activityId": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "start": {
+                "$ref": "common.schema.json#/$defs/hhmm"
+              },
+              "end": {
+                "$ref": "common.schema.json#/$defs/hhmm"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "activityId"
+            ],
+            "properties": {
+              "op": {
+                "const": "drop"
+              },
+              "activityId": {
+                "$ref": "common.schema.json#/$defs/id"
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    }
+  }
+}

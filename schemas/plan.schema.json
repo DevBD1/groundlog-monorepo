@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundlog.local/schemas/plan.schema.json",
+  "title": "Günlük plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "coreGoal",
+    "items"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "coreGoal": {
+      "$ref": "common.schema.json#/$defs/coreGoal"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/planItem"
+      }
+    }
+  }
+}

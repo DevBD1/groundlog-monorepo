@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundlog.local/schemas/common.schema.json",
+  "title": "Ortak tanımlar",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hhmm": {
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+    },
+    "ruleId": {
+      "enum": [
+        "R-T1",
+        "R-T2",
+        "R-C1",
+        "R-G1",
+        "R-O1",
+        "R-G2",
+        "R-S1",
+        "R-S2"
+      ]
+    },
+    "coreGoal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "text": {
+          "$ref": "common.schema.json#/$defs/id"
+        }
+      }
+    },
+    "fixedItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "start",
+        "end",
+        "effort"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "start": {
+          "$ref": "common.schema.json#/$defs/hhmm"
+        },
+        "end": {
+          "$ref": "common.schema.json#/$defs/hhmm"
+        },
+        "effort": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "start",
+        "end",
+        "effort",
+        "goalRelated",
+        "priority"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "start": {
+          "$ref": "common.schema.json#/$defs/hhmm"
+        },
+        "end": {
+          "$ref": "common.schema.json#/$defs/hhmm"
+        },
+        "effort": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "goalRelated": {
+          "type": "boolean"
+        },
+        "minDuration": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "if": {
+        "type": "object",
+        "properties": {
+          "goalRelated": {
+            "const": true
+          }
+        },
+        "required": [
+          "goalRelated"
+        ]
+      },
+      "then": {
+        "properties": {
+          "minDuration": true
+        },
+        "required": [
+          "minDuration"
+        ]
+      }
+    },
+    "planItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "start",
+        "end",
+        "effort",
+        "goalRelated",
+        "priority",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "start": {
+          "$ref": "common.schema.json#/$defs/hhmm"
+        },
+        "end": {
+          "$ref": "common.schema.json#/$defs/hhmm"
+        },
+        "effort": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "goalRelated": {
+          "type": "boolean"
+        },
+        "minDuration": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "done",
+            "dropped"
+          ]
+        }
+      },
+      "if": {
+        "type": "object",
+        "properties": {
+          "goalRelated": {
+            "const": true
+          }
+        },
+        "required": [
+          "goalRelated"
+        ]
+      },
+      "then": {
+        "properties": {
+          "minDuration": true
+        },
+        "required": [
+          "minDuration"
+        ]
+      }
+    }
+  }
+}

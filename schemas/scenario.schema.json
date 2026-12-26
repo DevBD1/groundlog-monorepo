@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundlog.local/schemas/scenario.schema.json",
+  "title": "Test senaryosu",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "eventTypes",
+    "persona",
+    "coreGoal",
+    "window",
+    "effortLimit",
+    "fixed",
+    "activities",
+    "events"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^S[0-9]+$"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "eventTypes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "gecikme",
+          "iptal",
+          "beklenmedik_sorumluluk",
+          "yetersiz_uyku",
+          "konum_degisikligi",
+          "olagan"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "persona": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "note"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "note": {
+          "const": "kurgusal"
+        }
+      }
+    },
+    "coreGoal": {
+      "$ref": "common.schema.json#/$defs/coreGoal"
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "$ref": "common.schema.json#/$defs/hhmm"
+        },
+        "end": {
+          "$ref": "common.schema.json#/$defs/hhmm"
+        }
+      }
+    },
+    "effortLimit": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fixed": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/fixedItem"
+      }
+    },
+    "activities": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/activity"
+      },
+      "minItems": 1
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "at",
+        "type",
+        "changes",
+        "userResponse",
+        "expected"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^S[0-9]+-E[0-9]+$"
+        },
+        "at": {
+          "$ref": "common.schema.json#/$defs/hhmm"
+        },
+        "type": {
+          "enum": [
+            "gecikme",
+            "iptal",
+            "beklenmedik_sorumluluk",
+            "yetersiz_uyku",
+            "konum_degisikligi",
+            "olagan"
+          ]
+        },
+        "active": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "$ref": "common.schema.json#/$defs/id"
+            }
+          }
+        },
+        "passive": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "sleepMinutes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "heartRateBpm": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "location": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "placeTypeHints",
+                "accuracyM"
+              ],
+              "properties": {
+                "placeTypeHints": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/id"
+                  }
+                },
+                "accuracyM": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "minProperties": 1
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/change"
+          }
+        },
+        "userResponse": {
+          "enum": [
+            "accept",
+            "reject"
+          ]
+        },
+        "expected": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "updateNeeded",
+            "mustNotViolate",
+            "minDurations"
+          ],
+          "properties": {
+            "updateNeeded": {
+              "type": "boolean"
+            },
+            "mustNotViolate": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/ruleId"
+              },
+              "uniqueItems": true
+            },
+            "minDurations": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "change": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id",
+            "newEnd"
+          ],
+          "properties": {
+            "kind": {
+              "const": "extendFixed"
+            },
+            "id": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "newEnd": {
+              "$ref": "common.schema.json#/$defs/hhmm"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "item"
+          ],
+          "properties": {
+            "kind": {
+              "const": "addFixed"
+            },
+            "item": {
+              "$ref": "common.schema.json#/$defs/fixedItem"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "id"
+          ],
+          "properties": {
+            "kind": {
+              "const": "removeFixed"
+            },
+            "id": {
+              "$ref": "common.schema.json#/$defs/id"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "value"
+          ],
+          "properties": {
+            "kind": {
+              "const": "setEffortLimit"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "activityId"
+          ],
+          "properties": {
+            "kind": {
+              "const": "markDone"
+            },
+            "activityId": {
+              "$ref": "common.schema.json#/$defs/id"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

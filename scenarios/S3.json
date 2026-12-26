@@ -1,0 +1,40 @@
+{
+  "id": "S3",
+  "title": "Beklenmedik sorumluluk ve reddedilen öneri",
+  "eventTypes": ["konum_degisikligi", "beklenmedik_sorumluluk", "olagan"],
+  "persona": { "id": "P-01", "note": "kurgusal" },
+  "coreGoal": { "id": "G-01", "text": "Her gün kendime ayırdığım sağlıklı rutinleri sürdürmek" },
+  "window": { "start": "07:00", "end": "22:30" },
+  "effortLimit": 9,
+  "fixed": [
+    { "id": "F1", "title": "İş", "start": "09:00", "end": "17:00", "effort": 4 }
+  ],
+  "activities": [
+    { "id": "A1", "title": "Yürüyüş", "start": "19:00", "end": "19:30", "effort": 2, "goalRelated": true, "minDuration": 20, "priority": 1 },
+    { "id": "A2", "title": "Arkadaşla telefon görüşmesi", "start": "20:30", "end": "21:00", "effort": 1, "goalRelated": true, "minDuration": 15, "priority": 2 },
+    { "id": "A3", "title": "Ev işi", "start": "21:30", "end": "22:00", "effort": 1, "goalRelated": false, "priority": 3 }
+  ],
+  "events": [
+    {
+      "id": "S3-E1", "at": "17:20", "type": "konum_degisikligi",
+      "passive": { "location": { "placeTypeHints": ["bar", "restoran", "kafe"], "accuracyM": 150 } },
+      "changes": [],
+      "userResponse": "accept",
+      "expected": { "updateNeeded": false, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": { "A1": 20, "A2": 15 } }
+    },
+    {
+      "id": "S3-E2", "at": "17:40", "type": "beklenmedik_sorumluluk",
+      "active": { "text": "Kardeşimi 18:30–20:00 arası kurstan alıp eve bırakmam gerekiyor." },
+      "changes": [{ "kind": "addFixed", "item": { "id": "F2", "title": "Kardeşi kurstan alma", "start": "18:30", "end": "20:00", "effort": 1 } }],
+      "userResponse": "reject",
+      "expected": { "updateNeeded": true, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": { "A1": 20, "A2": 15 } }
+    },
+    {
+      "id": "S3-E3", "at": "20:10", "type": "olagan",
+      "active": { "text": "Eve döndüm." },
+      "changes": [],
+      "userResponse": "accept",
+      "expected": { "updateNeeded": false, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": { "A1": 20, "A2": 15 } }
+    }
+  ]
+}

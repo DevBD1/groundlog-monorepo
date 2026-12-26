@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://groundlog.local/schemas/violation.schema.json",
+  "title": "Kural ihlali kaydı",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ruleId",
+    "eventId",
+    "itemIds",
+    "message"
+  ],
+  "properties": {
+    "ruleId": {
+      "$ref": "common.schema.json#/$defs/ruleId"
+    },
+    "eventId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "itemIds": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    },
+    "message": {
+      "$ref": "common.schema.json#/$defs/id"
+    }
+  }
+}

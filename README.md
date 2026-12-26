@@ -6,7 +6,7 @@ Tüm senaryolar kurgusaldır. Gerçek kişi veya kişisel sağlık verisi kullan
 
 ## Durum
 
-Yalnızca çalışma alanı kuruldu. Kural seti, şemalar, senaryolar ve planlama koşulları henüz yazılmadı.
+JSON şemaları ve ön testin üç senaryosu (S1–S3) yazıldı. Kural denetleyici, planlama koşulları ve koşucu henüz yazılmadı.
 
 ## Klasörler
 
@@ -43,4 +43,15 @@ Kaynak: 2209-A Araştırma Önerisi Formu.
 | Dil modeline değiştirilebilir bir servis arayüzünden erişilir | Yöntem; Risk Yönetimi Tablosu |
 | Beklenen sonuçlar testlerden önce yazılıp sabitlenir | Yöntem; İş-Zaman Çizelgesi, İP1 |
 
-Formdaki danışman incelemesi adımı henüz yapılmadı.
+Formdaki danışman incelemesi adımı henüz yapılmadı. Beklenen sonuçlar bu inceleme olmadan sabitlendi.
+
+## Ön test
+
+Bu tur yalnızca A ve B koşullarını ve 3 senaryoyu kapsar. Formdaki en az 10 senaryo ve C koşulu sonraki döneme kalır.
+
+Aşağıdaki tanımlar planlayıcı kodundan ve ölçümlerden önce yazıldı:
+
+- **Uygulanabilir korunma oranı:** Olay sonrası planda asgari süresini koruyan, sabit sorumlulukla çakışmayan ve kullanılabilir aralıkta kalan (olay, hedef etkinlik) çiftlerinin oranı. Çakışma ve aralık, geçmişte kalan ve tamamlanan etkinlikler için de denetlenir. Aksi hâlde A koşulunda iş saatine denk gelen bir yürüyüş, saati geçince uygulanabilir sayılırdı.
+- **Kısıt ihlali sayımı:** Çakışma ve aralık ihlalleri yalnızca olay anında bitmemiş ve tamamlanmamış etkinliklerde sayılır. Efor günün tamamı için hesaplanır.
+- **Önerinin sunulması:** Zaman, kapasite, temel hedef veya yapı kurallarından birini ihlal eden öneri kullanıcıya sunulmaz (kaynak: form).
+- **S3'te ret:** S3-E2'deki öneri reddedilir ve plan değişmez. Sonrasında telafi önerisi beklenmemesi bilinçli bir tercihtir; senaryo onay kuralını sınar.

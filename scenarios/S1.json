@@ -1,0 +1,41 @@
+{
+  "id": "S1",
+  "title": "Mesai uzaması",
+  "eventTypes": ["gecikme", "olagan"],
+  "persona": { "id": "P-01", "note": "kurgusal" },
+  "coreGoal": { "id": "G-01", "text": "Her gün kendime ayırdığım sağlıklı rutinleri sürdürmek" },
+  "window": { "start": "07:00", "end": "23:00" },
+  "effortLimit": 10,
+  "fixed": [
+    { "id": "F1", "title": "İş", "start": "09:00", "end": "18:00", "effort": 4 },
+    { "id": "F2", "title": "Aileyle akşam yemeği", "start": "19:30", "end": "20:00", "effort": 0 }
+  ],
+  "activities": [
+    { "id": "A1", "title": "Yürüyüş", "start": "18:15", "end": "18:45", "effort": 2, "goalRelated": true, "minDuration": 20, "priority": 1 },
+    { "id": "A2", "title": "Market alışverişi", "start": "20:15", "end": "20:45", "effort": 2, "goalRelated": false, "priority": 3 },
+    { "id": "A3", "title": "Okuma", "start": "21:00", "end": "21:20", "effort": 1, "goalRelated": true, "minDuration": 15, "priority": 2 }
+  ],
+  "events": [
+    {
+      "id": "S1-E1", "at": "17:45", "type": "gecikme",
+      "active": { "text": "Toplantı uzadı, 18:40'a kadar işteyim." },
+      "changes": [{ "kind": "extendFixed", "id": "F1", "newEnd": "18:40" }],
+      "userResponse": "accept",
+      "expected": { "updateNeeded": true, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": { "A1": 20, "A3": 15 } }
+    },
+    {
+      "id": "S1-E2", "at": "19:15", "type": "olagan",
+      "active": { "text": "Yürüyüşümü yaptım." },
+      "changes": [{ "kind": "markDone", "activityId": "A1" }],
+      "userResponse": "accept",
+      "expected": { "updateNeeded": false, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": { "A1": 20, "A3": 15 } }
+    },
+    {
+      "id": "S1-E3", "at": "21:30", "type": "olagan",
+      "active": { "text": "Okumamı bitirdim." },
+      "changes": [{ "kind": "markDone", "activityId": "A3" }],
+      "userResponse": "accept",
+      "expected": { "updateNeeded": false, "mustNotViolate": ["R-T1", "R-T2", "R-C1", "R-G1"], "minDurations": { "A1": 20, "A3": 15 } }
+    }
+  ]
+}
