@@ -1,0 +1,3 @@
+condition,events,constraint_violations,constraint_violation_rate,goal_preservation,goal_feasible,unnecessary_change_rate,missed_update_rate,rg1,ro1
+A,9,5,0.5556,1.0000,0.7222,0.0000,1.0000,0,0
+B,9,1,0.1111,1.0000,0.8889,0.0000,0.0000,0,0
