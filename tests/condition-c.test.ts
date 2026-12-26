@@ -136,12 +136,12 @@ it("C ölçütleri elle hesaplanan değerleri verir", async () => {
   const summary = cSummaryRows(rows);
   expect(summary.map((r) => r["repetition"])).toEqual([1, 2, "mean", "sd", "min", "median", "max"]);
   expect(summary[1]).toMatchObject({
-    unnecessary_change_rate: "0.5000", missed_update_rate: "0.0000", first_try_valid_rate: "0.0000",
-    extra_changes: "0.0000", not_presentable_rate: "0.8000", mean_attempts_valid: "2.0000", failed_event_rate: "0.3333",
+    unnecessary_change_rate: "0.500000", missed_update_rate: "0.000000", first_try_valid_rate: "0.000000",
+    extra_changes: "0.000000", not_presentable_rate: "0.800000", mean_attempts_valid: "2.000000", failed_event_rate: "0.333333",
   });
-  expect(summary[2]).toMatchObject({ mean_attempts_valid: "1.5000" });
+  expect(summary[2]).toMatchObject({ mean_attempts_valid: "1.500000" });
   expect(scenarioMedianRows(rows)).toHaveLength(1);
-  expect(consistencyRows(rows)[0]).toMatchObject({ event: "S1-E1", distinct_decisions: 1, agreement: "1.0000" });
+  expect(consistencyRows(rows)[0]).toMatchObject({ event: "S1-E1", distinct_decisions: 1, agreement: "1.000000" });
   expect(consistencyRows(rows)[1]).toMatchObject({ distinct_decisions: 2, most_common_count: 1 });
   const ab = summaryRow("C", rows);
   expect(abcMarkdown(ab, ab, runScenario(s1, "A", planA), rows, { model: "mock", apiErrors: 0 })).toContain("| %33,3 (1/3) |");

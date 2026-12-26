@@ -23,7 +23,7 @@ export function distinctConstraintCount(rows: EventResult[]): number {
 }
 
 const sum = (rows: EventResult[], f: (r: EventResult) => number) => rows.reduce((n, r) => n + f(r), 0);
-export const ratio = (n: number, d: number) => (d === 0 ? "" : (n / d).toFixed(4));
+export const ratio = (n: number, d: number) => (d === 0 ? "" : (n / d).toFixed(6));
 
 export function toCsv(rows: Row[]): string {
   const cell = (v: Cell) => (/[",\n]/.test(String(v)) ? `"${String(v).replaceAll('"', '""')}"` : String(v));
@@ -107,7 +107,7 @@ export function summaryMarkdown(a: Row, b: Row, scenarios: number): string {
     line("Uygulanabilir korunma oranı", (r) => pct(r["goal_feasible"])),
     line("Gereksiz değişiklik oranı", (r) => pct(r["unnecessary_change_rate"])),
     line("Kaçırılan güncelleme oranı", (r) => pct(r["missed_update_rate"])),
-    line("Fazladan değişiklik (öneri başına)", (r) => (r["extra_changes"] === "" ? "-" : String(r["extra_changes"]).replace(".", ","))),
+    line("Fazladan değişiklik (öneri başına)", (r) => (r["extra_changes"] === "" ? "-" : Number(r["extra_changes"]).toFixed(2).replace(".", ","))),
     line("R-G1 / R-O1 ihlali", (r) => `${r["rg1"]} / ${r["ro1"]}`),
     "",
     "\\* Sonraki olaylarda süren aynı ihlal bir kez sayılır. Bu ölçüt, ilk sonuçlar görüldükten sonra eklendi.",

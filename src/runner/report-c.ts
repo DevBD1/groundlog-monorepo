@@ -92,7 +92,7 @@ export function cSummaryRows(all: CEventResult[]): Row[] {
   const columns = Object.keys(reps[0]!).filter((c) => c !== "repetition");
   const stats = STATS.map((stat): Row => ({
     repetition: stat,
-    ...Object.fromEntries(columns.map((c) => [c, columnSpread(reps, c)?.[stat].toFixed(4) ?? ""])),
+    ...Object.fromEntries(columns.map((c) => [c, columnSpread(reps, c)?.[stat].toFixed(6) ?? ""])),
   }));
   return [...reps, ...stats];
 }
