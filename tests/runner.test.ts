@@ -3,8 +3,9 @@ import { planA } from "../src/conditions/a/index.ts";
 import { planB } from "../src/conditions/b/index.ts";
 import type { Planner } from "../src/conditions/planner.ts";
 import { assertValid, loadScenarios } from "../src/runner/load.ts";
-import { checkApproval, countRule, initialPlan, runScenario } from "../src/runner/run.ts";
-import type { DayState, Plan, PlanItem } from "../src/types.ts";
+import { distinctConstraintCount } from "../src/runner/report.ts";
+import { checkApproval, countRule, initialPlan, runScenario, type EventResult } from "../src/runner/run.ts";
+import type { DayState, Plan, PlanItem, RuleId } from "../src/types.ts";
 
 const [s1, s2, s3] = loadScenarios() as [any, any, any];
 const run = (s: any, event: string) => runScenario(s, "B", planB).find((r) => r.event.id === event)!;
@@ -88,5 +89,26 @@ describe("R-O1: onaysız değişiklik yok", () => {
     const p = initialPlan(s1);
     expect(checkApproval(p, { ...p, version: 1 }, false, "T")).toHaveLength(1);
     expect(checkApproval(p, { ...p, version: 1 }, true, "T")).toHaveLength(0);
+  });
+});
+
+describe("tekil kısıt ihlali", () => {
+  const [base] = runScenario(s1, "A", planA);
+  const row = (scenario: string, ...keys: [RuleId, string[]][]): EventResult => ({
+    ...base!, scenario,
+    violations: keys.map(([ruleId, itemIds]) => ({ ruleId, itemIds, eventId: "T", message: "" })),
+  });
+  const t1: [RuleId, string[]] = ["R-T1", ["A1", "F1"]];
+
+  it("süren ihlali bir kez sayar", () => {
+    expect(distinctConstraintCount([row("S", t1), row("S", t1), row("S", t1)])).toBe(1);
+  });
+  it("farklı öğe, kural ve senaryoyu ayrı sayar", () => {
+    expect(distinctConstraintCount([
+      row("S", t1), row("S", t1, ["R-T1", ["A2", "F1"]], ["R-C1", []]), row("T", t1),
+    ])).toBe(4);
+  });
+  it("ortadan kalkıp dönen ihlali yeniden, kısıt dışı kuralı hiç saymaz", () => {
+    expect(distinctConstraintCount([row("S", t1), row("S", ["R-G2", ["A1"]]), row("S", t1)])).toBe(2);
   });
 });

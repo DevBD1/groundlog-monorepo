@@ -58,3 +58,7 @@ Aşağıdaki tanımlar planlayıcı kodundan ve ölçümlerden önce yazıldı:
 - **Kısıt ihlali sayımı:** Çakışma ve aralık ihlalleri yalnızca olay anında bitmemiş ve tamamlanmamış etkinliklerde sayılır. Efor günün tamamı için hesaplanır.
 - **Önerinin sunulması:** Zaman, kapasite, temel hedef veya yapı kurallarından birini ihlal eden öneri kullanıcıya sunulmaz (kaynak: form).
 - **S3'te ret:** S3-E2'deki öneri reddedilir ve plan değişmez. Sonrasında telafi önerisi beklenmemesi bilinçli bir tercihtir; senaryo onay kuralını sınar.
+
+Aşağıdaki ölçüt ilk sonuçlar görüldükten sonra (26 Aralık 2026) eklendi. Senaryolar, beklenen sonuçlar ve olay bazlı sayım değişmedi:
+
+- **Tekil kısıt ihlali sayısı:** Aynı koşul ve senaryoda, aynı kural ve aynı öğelerle sonraki olaylarda süren ihlal bir kez sayılır. İhlal ortadan kalkıp yeniden oluşursa yeni ihlal sayılır. `summary.csv` içinde `constraint_violations_distinct` sütunundadır.

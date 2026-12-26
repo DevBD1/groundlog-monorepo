@@ -7,6 +7,21 @@ export type Row = Record<string, Cell>;
 
 const CONSTRAINTS: RuleId[] = ["R-T1", "R-T2", "R-C1"];
 const constraintCount = (r: EventResult) => CONSTRAINTS.reduce((n, rule) => n + countRule(r, rule), 0);
+
+/** Aynı senaryoda aynı kural ve öğelerle bir önceki olaydan süren ihlal yeniden sayılmaz. */
+export function distinctConstraintCount(rows: EventResult[]): number {
+  const active = new Map<string, Set<string>>();
+  let count = 0;
+  for (const r of rows) {
+    const run = `${r.condition}/${r.scenario}`;
+    const keys = new Set(r.violations.filter((v) => CONSTRAINTS.includes(v.ruleId))
+      .map((v) => `${v.ruleId}:${[...v.itemIds].sort().join(",")}`));
+    for (const k of keys) if (!active.get(run)?.has(k)) count += 1;
+    active.set(run, keys);
+  }
+  return count;
+}
+
 const sum = (rows: EventResult[], f: (r: EventResult) => number) => rows.reduce((n, r) => n + f(r), 0);
 const ratio = (n: number, d: number) => (d === 0 ? "" : (n / d).toFixed(4));
 
@@ -50,6 +65,7 @@ export function summaryRow(condition: Condition, all: EventResult[]): Row {
     condition,
     events: rows.length,
     constraint_violations: sum(rows, constraintCount),
+    constraint_violations_distinct: distinctConstraintCount(rows),
     constraint_violation_rate: ratio(rows.filter((r) => constraintCount(r) > 0).length, rows.length),
     goal_preservation: ratio(sum(rows, (r) => r.goalOk), goals),
     goal_feasible: ratio(sum(rows, (r) => r.goalFeasibleOk), goals),
@@ -80,11 +96,14 @@ export function summaryMarkdown(a: Row, b: Row): string {
     "| Ölçüt | A (sabit plan) | B (kural tabanlı) |",
     "| :- | :- | :- |",
     line("Kısıt ihlali sayısı / oranı", (r) => `${r["constraint_violations"]} / ${pct(r["constraint_violation_rate"])}`),
+    line("Tekil kısıt ihlali sayısı*", (r) => `${r["constraint_violations_distinct"]}`),
     line("Hedef etkinlik korunma oranı", (r) => pct(r["goal_preservation"])),
     line("Uygulanabilir korunma oranı", (r) => pct(r["goal_feasible"])),
     line("Gereksiz değişiklik oranı", (r) => pct(r["unnecessary_change_rate"])),
     line("Kaçırılan güncelleme oranı", (r) => pct(r["missed_update_rate"])),
     line("R-G1 / R-O1 ihlali", (r) => `${r["rg1"]} / ${r["ro1"]}`),
+    "",
+    "\\* Sonraki olaylarda süren aynı ihlal bir kez sayılır. Bu ölçüt, ilk sonuçlar görüldükten sonra eklendi.",
     "",
     "Ölçüt tanımları README'deki \"Ön test\" bölümündedir. Kaynak: `summary.csv`, `events.csv`.",
     "",
