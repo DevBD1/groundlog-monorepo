@@ -23,12 +23,12 @@ Yalnızca çalışma alanı kuruldu. Kural seti, şemalar, senaryolar ve planlam
 
 ## Kurulum
 
-Node 20 veya üstü gerekir.
+Node 24 veya üstü ve pnpm gerekir.
 
 ```bash
-npm install
-npm run typecheck
-npm test
+pnpm install
+pnpm typecheck
+pnpm test
 ```
 
 ## Dayanak kararlar
@@ -41,4 +41,6 @@ Kaynak: 2209-A Araştırma Önerisi Formu.
 | Üç koşul aynı başlangıç planını, kısıtları ve olay sırasını kullanır | Yöntem |
 | Girdi ve öneriler JSON'dur, JSON Schema ile doğrulanır | Yöntem |
 | Dil modeline değiştirilebilir bir servis arayüzünden erişilir | Yöntem; Risk Yönetimi Tablosu |
-| Beklenen sonuçlar danışman incelemesinden sonra, testlerden önce sabitlenir | Yöntem; İş-Zaman Çizelgesi, İP1 |
+| Beklenen sonuçlar testlerden önce yazılıp sabitlenir | Yöntem; İş-Zaman Çizelgesi, İP1 |
+
+Formdaki danışman incelemesi adımı henüz yapılmadı.

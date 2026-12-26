@@ -5,18 +5,19 @@
   "description": "Kural denetimli, arayüzden bağımsız günlük planlama modülü ve test senaryoları",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
-    "@types/node": "^20.19.43",
+    "@types/node": "^24.19.5",
     "typescript": "^7.1.2",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "ajv": "^8.20.0"
-  }
+  },
+  "packageManager": "pnpm@12.21.0"
 }
